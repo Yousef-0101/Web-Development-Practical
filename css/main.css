@@ -1,0 +1,23 @@
+:root {
+	--bg-color: #e8e8e8;
+	--navbar-color: #00563b;
+	--navbar-text-color: #e1fff5;
+}
+
+nav {
+	background-color: var(--navbar-color);
+}
+
+body {
+	background-color: var(--bg-color);
+}
+
+.roadmap {
+	margin: 1.6em auto;
+}
+
+.roadmap svg {
+	display: block;
+	width: 100%;
+	height: 90vh;
+}
