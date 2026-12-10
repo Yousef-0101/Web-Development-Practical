@@ -1,100 +1,196 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DevOps Track</title>
-    <link rel="stylesheet" href="../css/general.css" />
-    <link rel="stylesheet" href="../css/devops.css" />
-  </head>
-  <body>
-    <nav>
-      <ul>
-        <li><a href="./index.html">Tracks</a></li>
-        <li><a href="./about.html">About Us</a></li>
-      </ul>
-    </nav>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>DevOps Track</title>
+		<link rel="stylesheet" href="../css/general.css" />
+		<link rel="stylesheet" href="../css/devops.css" />
+	</head>
+	<body>
+		<nav>
+			<ul>
+				<li><a href="./index.html">Tracks</a></li>
+				<li><a href="./about.html">About Us</a></li>
+			</ul>
+		</nav>
 
-    <header class="hero">
-        <h1>DevOps Engineering Roadmap</h1>
-        <p>Uniting Software Development (Dev) and IT Operations (Ops) across a continuous lifecycle: Plan, Create, Verify, Package, Release, Configure, and Monitor.</p>
-        <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Devops-toolchain.svg" alt="DevOps Toolchain Infinity Loop: Plan, Create, Verify, Package, Release, Configure, Monitor" class="hero-img">
-    </header>
+		<header class="hero">
+			<h1>DevOps Engineering Roadmap</h1>
+			<p>
+				Uniting Software Development (Dev) and IT Operations (Ops) across a
+				continuous lifecycle: Plan, Create, Verify, Package, Release, Configure,
+				and Monitor.
+			</p>
+			<img
+				src="https://upload.wikimedia.org/wikipedia/commons/0/05/Devops-toolchain.svg"
+				alt="DevOps Toolchain Infinity Loop: Plan, Create, Verify, Package, Release, Configure, Monitor"
+				class="hero-img"
+			/>
+		</header>
 
-    <main class="container">
+		<main class="container">
+			<section class="intro-box">
+				<h2>What is DevOps?</h2>
+				<p>
+					As shown in the DevOps toolchain loop above, DevOps connects
+					development phases (<strong>Plan, Create, Verify, Package</strong>)
+					directly with operations phases (<strong
+						>Release, Configure, Monitor</strong
+					>) to deliver reliable software continuously.
+				</p>
+			</section>
 
-        <section class="intro-box">
-            <h2>What is DevOps?</h2>
-            <p>As shown in the DevOps toolchain loop above, DevOps connects development phases (<strong>Plan, Create, Verify, Package</strong>) directly with operations phases (<strong>Release, Configure, Monitor</strong>) to deliver reliable software continuously.</p>
-        </section>
+			<h2>Core Learning Stages &amp; Tech Stack</h2>
 
-        <h2>Core Learning Stages &amp; Tech Stack</h2>
+			<article class="stage-card">
+				<img
+					src="https://upload.wikimedia.org/wikipedia/commons/c/c9/Client-server-model.svg"
+					alt="Client-Server Networking Diagram"
+					class="stage-img"
+				/>
+				<div class="stage-content">
+					<h2>1. Operating Systems &amp; Client-Server Networking</h2>
+					<p>
+						Understanding how clients communicate with Linux servers over the
+						internet is the foundation before automating infrastructure.
+					</p>
+					<ul>
+						<li>
+							<strong>Linux Server Administration:</strong> Managing files,
+							permissions, processes, Bash scripting, and secure remote access
+							via <strong>SSH</strong>.
+						</li>
+						<li>
+							<strong>Networking Architecture:</strong> Configuring
+							<strong>DNS</strong>, <strong>TCP/IP</strong>,
+							<strong>HTTP/HTTPS</strong> request-response flows, Firewalls, and
+							<strong>Nginx</strong> reverse proxies.
+						</li>
+					</ul>
+				</div>
+			</article>
 
-        <article class="stage-card">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c9/Client-server-model.svg" alt="Client-Server Networking Diagram" class="stage-img">
-            <div class="stage-content">
-                <h2>1. Operating Systems &amp; Client-Server Networking</h2>
-                <p>Understanding how clients communicate with Linux servers over the internet is the foundation before automating infrastructure.</p>
-                <ul>
-                    <li><strong>Linux Server Administration:</strong> Managing files, permissions, processes, Bash scripting, and secure remote access via <strong>SSH</strong>.</li>
-                    <li><strong>Networking Architecture:</strong> Configuring <strong>DNS</strong>, <strong>TCP/IP</strong>, <strong>HTTP/HTTPS</strong> request-response flows, Firewalls, and <strong>Nginx</strong> reverse proxies.</li>
-                </ul>
-            </div>
-        </article>
+			<article class="stage-card">
+				<img
+					src="https://commons.wikimedia.org/wiki/Special:FilePath/Continuous_Delivery_process_diagram.svg"
+					alt="Continuous Delivery Process Diagram"
+					class="stage-img"
+				/>
+				<div class="stage-content">
+					<h2>
+						2. Version Control &amp; CI/CD Pipelines (Verify &amp; Release)
+					</h2>
+					<p>
+						Automating the <strong>Verify</strong> and
+						<strong>Release</strong> stages of the DevOps loop so every code
+						push is tested and deployed automatically.
+					</p>
+					<ul>
+						<li>
+							<strong>Source Control (Create):</strong> Collaborating with
+							<strong>Git &amp; GitHub</strong> using branches, commits, and
+							Pull Requests.
+						</li>
+						<li>
+							<strong>Automated Pipelines:</strong> Using
+							<strong>Jenkins</strong> and <strong>GitHub Actions</strong> to
+							run automated builds, unit tests, and continuous deployments.
+						</li>
+					</ul>
+				</div>
+			</article>
 
-        <article class="stage-card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Continuous_Delivery_process_diagram.svg" alt="Continuous Delivery Process Diagram" class="stage-img">
-            <div class="stage-content">
-                <h2>2. Version Control &amp; CI/CD Pipelines (Verify &amp; Release)</h2>
-                <p>Automating the <strong>Verify</strong> and <strong>Release</strong> stages of the DevOps loop so every code push is tested and deployed automatically.</p>
-                <ul>
-                    <li><strong>Source Control (Create):</strong> Collaborating with <strong>Git &amp; GitHub</strong> using branches, commits, and Pull Requests.</li>
-                    <li><strong>Automated Pipelines:</strong> Using <strong>Jenkins</strong> and <strong>GitHub Actions</strong> to run automated builds, unit tests, and continuous deployments.</li>
-                </ul>
-            </div>
-        </article>
+			<article class="stage-card">
+				<img
+					src="https://commons.wikimedia.org/wiki/Special:FilePath/Kubernetes.png"
+					alt="Kubernetes Architecture Diagram"
+					class="stage-img"
+				/>
+				<div class="stage-content">
+					<h2>3. Containers &amp; Orchestration (Package)</h2>
+					<p>
+						Mastering the <strong>Package</strong> stage by bundling
+						applications with all their libraries so they run identically on any
+						server.
+					</p>
+					<ul>
+						<li>
+							<strong>Docker Containers:</strong> Writing
+							<code>Dockerfile</code> instructions, building lightweight images,
+							and running multi-container apps with
+							<strong>Docker Compose</strong>.
+						</li>
+						<li>
+							<strong>Kubernetes (K8s):</strong> Orchestrating container
+							clusters with automated scaling, load balancing, and self-healing
+							pods.
+						</li>
+					</ul>
+				</div>
+			</article>
 
-        <article class="stage-card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kubernetes.png" alt="Kubernetes Architecture Diagram" class="stage-img">
-            <div class="stage-content">
-                <h2>3. Containers &amp; Orchestration (Package)</h2>
-                <p>Mastering the <strong>Package</strong> stage by bundling applications with all their libraries so they run identically on any server.</p>
-                <ul>
-                    <li><strong>Docker Containers:</strong> Writing <code>Dockerfile</code> instructions, building lightweight images, and running multi-container apps with <strong>Docker Compose</strong>.</li>
-                    <li><strong>Kubernetes (K8s):</strong> Orchestrating container clusters with automated scaling, load balancing, and self-healing pods.</li>
-                </ul>
-            </div>
-        </article>
+			<article class="stage-card">
+				<img
+					src="https://commons.wikimedia.org/wiki/Special:FilePath/Cloud_computing.svg"
+					alt="Cloud Computing Diagram"
+					class="stage-img"
+				/>
+				<div class="stage-content">
+					<h2>4. Cloud Providers &amp; Infrastructure as Code (Configure)</h2>
+					<p>
+						Automating the <strong>Configure</strong> stage by provisioning
+						cloud servers and networks through versioned code instead of manual
+						setup.
+					</p>
+					<ul>
+						<li>
+							<strong>Infrastructure as Code (IaC):</strong> Provisioning cloud
+							resources with <strong>Terraform</strong> and automating server
+							configuration with <strong>Ansible</strong>.
+						</li>
+						<li>
+							<strong>Cloud Platforms:</strong> Deploying virtual machines,
+							storage, and secure VPC networks on <strong>AWS</strong>,
+							<strong>Microsoft Azure</strong>, or
+							<strong>Google Cloud</strong>.
+						</li>
+					</ul>
+				</div>
+			</article>
 
-        <article class="stage-card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cloud_computing.svg" alt="Cloud Computing Diagram" class="stage-img">
-            <div class="stage-content">
-                <h2>4. Cloud Providers &amp; Infrastructure as Code (Configure)</h2>
-                <p>Automating the <strong>Configure</strong> stage by provisioning cloud servers and networks through versioned code instead of manual setup.</p>
-                <ul>
-                    <li><strong>Infrastructure as Code (IaC):</strong> Provisioning cloud resources with <strong>Terraform</strong> and automating server configuration with <strong>Ansible</strong>.</li>
-                    <li><strong>Cloud Platforms:</strong> Deploying virtual machines, storage, and secure VPC networks on <strong>AWS</strong>, <strong>Microsoft Azure</strong>, or <strong>Google Cloud</strong>.</li>
-                </ul>
-            </div>
-        </article>
+			<article class="stage-card">
+				<img
+					src="https://commons.wikimedia.org/wiki/Special:FilePath/Grafana_screenshot_%282018%29.png"
+					alt="Grafana Monitoring Dashboard"
+					class="stage-img"
+				/>
+				<div class="stage-content">
+					<h2>5. Monitoring &amp; Observability (Monitor)</h2>
+					<p>
+						Completing the infinity loop with the
+						<strong>Monitor</strong> stage—tracking live server metrics and logs
+						to keep uptime near 99.9%.
+					</p>
+					<ul>
+						<li>
+							<strong>Metrics &amp; Visual Dashboards:</strong> Scraping
+							real-time CPU, memory, and traffic metrics with
+							<strong>Prometheus</strong> and visualizing alerts in
+							<strong>Grafana</strong>.
+						</li>
+						<li>
+							<strong>Centralized Logging:</strong> Collecting and analyzing
+							application logs using the
+							<strong>ELK Stack</strong> (Elasticsearch, Logstash, Kibana).
+						</li>
+					</ul>
+				</div>
+			</article>
+		</main>
 
-        <article class="stage-card">
-            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grafana_screenshot_%282018%29.png" alt="Grafana Monitoring Dashboard" class="stage-img">
-            <div class="stage-content">
-                <h2>5. Monitoring &amp; Observability (Monitor)</h2>
-                <p>Completing the infinity loop with the <strong>Monitor</strong> stage—tracking live server metrics and logs to keep uptime near 99.9%.</p>
-                <ul>
-                    <li><strong>Metrics &amp; Visual Dashboards:</strong> Scraping real-time CPU, memory, and traffic metrics with <strong>Prometheus</strong> and visualizing alerts in <strong>Grafana</strong>.</li>
-                    <li><strong>Centralized Logging:</strong> Collecting and analyzing application logs using the <strong>ELK Stack</strong> (Elasticsearch, Logstash, Kibana).</li>
-                </ul>
-            </div>
-        </article>
-
-    </main>
-
-    <footer>
-        <p>Tech Paths Project &copy; 2026 - DevOps Track</p>
-    </footer>
-
-  </body>
+		<footer>
+			<p>Tech Paths Project &copy; 2026 - DevOps Track</p>
+		</footer>
+	</body>
 </html>
