@@ -1,0 +1,136 @@
+:root {
+	--bg-color: #e8e8e8;
+	--navbar-color: #00563b;
+	--navbar-text-color: #e1fff5;
+}
+
+nav {
+	background-color: var(--navbar-color);
+}
+
+body {
+	background-color: var(--bg-color);
+}
+
+main {
+	overflow: hidden;
+}
+
+/* h3 {
+	margin: 2em;
+} */
+
+.roadmap {
+	position: relative;
+	left: 25%;
+
+	height: min(85vh, 100vw);
+	aspect-ratio: 1;
+	border-radius: 50%;
+
+	/* background-color: aquamarine; */
+
+	animation: spin 10s linear infinite;
+}
+
+.track {
+	--angle: calc(var(--num) * 72deg - 90deg);
+
+	display: grid;
+	place-items: center;
+	text-align: center;
+
+	height: var(--size);
+	aspect-ratio: 1;
+	border-radius: 50%;
+
+	color: var(--navbar-text-color);
+
+	box-shadow: 10px 5px 5px burlywood;
+
+	position: absolute;
+	top: 50%;
+	left: 50%;
+
+	translate: calc(var(--radius) * cos(var(--angle)) - 50%)
+		calc(var(--radius) * sin(var(--angle)) - 50%);
+}
+
+.track span {
+	animation: spin 10s linear infinite reverse;
+}
+
+.minor {
+	--size: 6em;
+	--radius: 350px;
+}
+
+.major {
+	--size: 8em;
+	--radius: 300px;
+}
+
+.middle {
+	--num: 0;
+	--size: 8em;
+	--radius: 0px;
+
+	background: #00563b;
+}
+
+.web {
+	--num: 0;
+
+	background-color: #00563b;
+}
+
+.ai {
+	--num: 1;
+
+	background-color: #00563b;
+}
+
+.cs {
+	--num: 3;
+
+	background-color: #00563b;
+}
+
+.mobile {
+	--num: 2;
+
+	background-color: #00563b;
+}
+
+.devops {
+	--num: 4;
+
+	background-color: #00563b;
+}
+
+.line {
+	--angle: calc(var(--num) * 72deg - 90deg);
+
+	position: absolute;
+	top: 50%;
+	left: 50%;
+
+	width: var(--radius);
+	height: 1px;
+
+	background-color: #808080;
+
+	transform-origin: left center;
+	rotate: var(--angle);
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.roadmap:hover,
+.roadmap:hover * {
+	animation-play-state: paused;
+}
