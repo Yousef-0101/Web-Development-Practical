@@ -24,3 +24,6 @@ nav a {
 	text-decoration: none;
 	color: var(--navbar-text-color);
 }
+nav a:hover {
+	 text-decoration: underline; 
+}
