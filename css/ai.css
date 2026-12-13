@@ -1,0 +1,305 @@
+/* AI track page. Loads after general.css.
+   The navbar is not styled here: it comes only from general.css. */
+:root {
+	--ai-navy: #354a5f;
+	--ai-bg: #d0d0d0;
+	--ai-card: rgb(255 255 255 / 0.6);
+	--ai-shadow: 0 8px 24px rgb(53 74 95 / 0.12);
+	--ai-ink: #1f2430;
+	--ai-muted: #50566a;
+}
+
+body {
+	background-color: var(--ai-bg);
+	color: var(--ai-ink);
+	line-height: 1.6;
+}
+
+/* h1, h2, bold text and links share one color */
+h1,
+h2,
+strong,
+main a {
+	color: var(--ai-navy);
+}
+
+/* ---------- layout ---------- */
+.page {
+	max-width: 80rem;
+	margin: 0 auto;
+	padding: 0 2rem 5rem;
+	font-size: 1.125rem;
+}
+
+.page > section {
+	margin-top: 4.5rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	line-height: 1.2;
+}
+
+h1 {
+	font-size: clamp(3rem, 7vw, 5rem);
+	letter-spacing: -0.02em;
+	margin-bottom: 0.5em;
+}
+
+h2 {
+	font-size: 2.2rem;
+	margin-bottom: 0.75em;
+}
+
+p {
+	max-width: 65ch;
+}
+
+.intro {
+	padding-top: 3rem;
+	display: grid;
+	grid-template-columns: 1fr minmax(0, 34rem);
+	gap: 3rem;
+	align-items: center;
+}
+
+.intro img {
+	width: 100%;
+	border-radius: 1.25rem;
+	box-shadow: var(--ai-shadow);
+}
+
+.intro p {
+	font-size: 1.35rem;
+}
+
+/* ---------- roadmap: 4 colored phases stacked, sub-phases side by side ---------- */
+/* colors follow the phase position, so adding or removing a phase never breaks them */
+.phase {
+	--accent: #354a5f;
+	--accent-soft: #dbe1e7;
+}
+
+.phase:nth-child(2) {
+	--accent: #5a8582;
+	--accent-soft: #dfe9e8;
+}
+
+.phase:nth-child(3) {
+	--accent: #7d8863;
+	--accent-soft: #e6e9de;
+}
+
+.phase:nth-child(4) {
+	--accent: #a37464;
+	--accent-soft: #ede1dc;
+}
+
+.phase:nth-child(5) {
+	--accent: #7d7497;
+	--accent-soft: #e6e3ed;
+}
+
+.phases {
+	counter-reset: stage;
+}
+
+.phase + .phase {
+	margin-top: 4.5rem;
+}
+
+.phase header {
+	margin-bottom: 2rem;
+}
+
+.phase-chip {
+	display: inline-block;
+	margin-bottom: 0.6rem;
+	padding: 0.2em 0.9em;
+	border-radius: 999px;
+	background: var(--accent);
+	color: #fff;
+	font-size: 0.95rem;
+	font-weight: bold;
+}
+
+.phase h3 {
+	margin-bottom: 0.25em;
+	font-size: 2rem;
+}
+
+.phase header p {
+	color: var(--ai-muted);
+}
+
+.stages {
+	list-style: none;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stage {
+	counter-increment: stage;
+	position: relative;
+	padding: 4.25rem 2rem 0 0;
+}
+
+.stage::before {
+	content: counter(stage);
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 1;
+	width: 3rem;
+	height: 3rem;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: var(--accent);
+	color: #fff;
+	font-weight: bold;
+	box-shadow:
+		0 0 0 6px var(--ai-bg),
+		0 4px 12px rgb(0 0 0 / 0.18);
+}
+
+/* line across to the next circle in the same phase */
+.stage::after {
+	content: "";
+	position: absolute;
+	top: calc(1.5rem - 1.5px);
+	left: 3rem;
+	width: calc(100% - 3rem);
+	height: 3px;
+	border-radius: 3px;
+	background: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.stage:last-child::after {
+	display: none;
+}
+
+.stage h4 {
+	margin-bottom: 0.4em;
+	font-size: 1.35rem;
+}
+
+.stage > div + div {
+	margin-top: 1.25rem;
+}
+
+.topics {
+	list-style: none;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4em;
+	margin: 0 0 1em;
+}
+
+.topics li {
+	background: var(--accent-soft);
+	color: color-mix(in srgb, var(--accent) 70%, #000);
+	padding: 0.15em 0.7em;
+	border-radius: 999px;
+	font-size: 1rem;
+}
+
+.build {
+	padding-left: 1.2em;
+}
+
+.build li::marker {
+	color: var(--accent);
+}
+
+/* ---------- career paths ---------- */
+.paths {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	gap: 2rem;
+	align-items: start;
+}
+
+.path {
+	padding: 1.5rem;
+	background: var(--ai-card);
+	border-radius: 1.25rem;
+	box-shadow: var(--ai-shadow);
+}
+
+.path h3 {
+	font-size: 1.35rem;
+	padding-bottom: 0.4em;
+	margin-bottom: 0.8em;
+	border-bottom: 2px solid rgb(53 74 95 / 0.25);
+}
+
+.path h4 {
+	font-size: 1.1rem;
+	color: var(--ai-muted);
+	margin: 1em 0 0.4em;
+}
+
+.path ul {
+	list-style: none;
+	padding: 0;
+}
+
+.path li {
+	padding: 0.3em 0;
+}
+
+.note {
+	margin-top: 2rem;
+	color: var(--ai-muted);
+	font-size: 1rem;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 60rem) {
+	.intro {
+		grid-template-columns: 1fr;
+		gap: 2rem;
+	}
+
+	.stages {
+		grid-template-columns: 1fr;
+	}
+
+	.stage {
+		padding: 0 0 3rem 4.5rem;
+		scroll-margin-top: 1rem;
+	}
+
+	.stage:last-child {
+		padding-bottom: 0;
+	}
+
+	.stage::after {
+		top: 1.5rem;
+		left: calc(1.5rem - 1.5px);
+		width: 3px;
+		height: 100%;
+	}
+
+	.stage h4 {
+		display: flex;
+		align-items: center;
+		min-height: 3rem;
+	}
+}
+
+@media (max-width: 40rem) {
+	.paths {
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+	}
+
+	.stage {
+		padding-left: 4rem;
+	}
+}
