@@ -1,0 +1,35 @@
+body {
+	min-height: 100vh;
+	background-attachment: fixed;
+	--color: #61dafb;
+	background-image: linear-gradient(
+		to bottom left,
+		#312e81,
+		#0f172a 55%,
+		#020617
+	);
+}
+
+h1,
+h2,
+h6 {
+	color: var(--color);
+	text-align: center;
+}
+
+ul {
+	list-style: none;
+}
+
+h1 {
+	margin: 3em;
+}
+
+h2 li {
+	margin: 1em;
+}
+
+h6 {
+	color: #ef4444;
+	margin: 20em 0 0 5em;
+}

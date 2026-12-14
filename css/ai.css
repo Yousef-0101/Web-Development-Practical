@@ -1,5 +1,3 @@
-/* AI track page. Loads after general.css.
-   The navbar is not styled here: it comes only from general.css. */
 :root {
 	--ai-navy: #354a5f;
 	--ai-bg: #d0d0d0;
@@ -15,7 +13,6 @@ body {
 	line-height: 1.6;
 }
 
-/* h1, h2, bold text and links share one color */
 h1,
 h2,
 strong,
@@ -24,7 +21,6 @@ main a {
 	color: var(--ai-navy);
 }
 
-/* ---------- layout ---------- */
 .page {
 	max-width: 80rem;
 	margin: 0 auto;
@@ -76,8 +72,6 @@ p {
 	font-size: 1.35rem;
 }
 
-/* ---------- roadmap: 4 colored phases stacked, sub-phases side by side ---------- */
-/* colors follow the phase position, so adding or removing a phase never breaks them */
 .phase {
 	--accent: #354a5f;
 	--accent-soft: #dbe1e7;
@@ -167,7 +161,6 @@ p {
 		0 4px 12px rgb(0 0 0 / 0.18);
 }
 
-/* line across to the next circle in the same phase */
 .stage::after {
 	content: "";
 	position: absolute;
@@ -217,7 +210,6 @@ p {
 	color: var(--accent);
 }
 
-/* ---------- career paths ---------- */
 .paths {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
@@ -260,7 +252,6 @@ p {
 	font-size: 1rem;
 }
 
-/* ---------- smaller screens ---------- */
 @media (max-width: 60rem) {
 	.intro {
 		grid-template-columns: 1fr;
