@@ -1,0 +1,113 @@
+/* General */
+body {
+    background-color: #101426;
+    color: white;
+    font-family: Arial;
+    margin: 0;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #191f38;
+    padding: 20px;
+}
+
+.navbar h2 {
+    display: inline;
+    margin-right: 50px;
+    color: white;
+}
+
+.navbar span {
+    color: #8b70ff;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: #191f38;
+}
+
+.header h1 {
+    font-size: 40px;
+    color: #9b83ff;
+}
+
+.header p {
+    color: #c0c5d6;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background-color: #7657e8;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+/* Roadmap */
+.roadmap {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.roadmap h1 {
+    color: #9b83ff;
+}
+
+.roadmap p {
+    color: #c0c5d6;
+}
+
+.card {
+    background-color: #202945;
+    margin: 20px auto;
+    padding: 20px;
+    width: 70%;
+    border-radius: 10px;
+    text-align: left;
+    border-left: 5px solid #8b70ff;
+}
+
+.card h2 {
+    color: #a994ff;
+}
+
+.card p {
+    color: #d0d4e0;
+}
+
+/* Resources */
+.resources {
+    text-align: center;
+    padding: 40px;
+    background-color: #191f38;
+}
+
+.resources h1 {
+    color: #9b83ff;
+}
+
+.resources a {
+    display: block;
+    color: white;
+    margin: 20px;
+    text-decoration: none;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #0b0f1e;
+    color: #aeb4c5;
+}

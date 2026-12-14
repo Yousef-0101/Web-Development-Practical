@@ -2,6 +2,7 @@
 	--bg-color: #e8e8e8;
 	--navbar-color: #00563b;
 	--navbar-text-color: #e1fff5;
+	--animation-time: 5s;
 }
 
 nav {
@@ -24,13 +25,13 @@ main {
 	position: relative;
 	left: 25%;
 
-	height: min(85vh, 100vw);
+	height: min(90vh, 100vw);
 	aspect-ratio: 1;
 	border-radius: 50%;
 
 	/* background-color: aquamarine; */
 
-	animation: spin 10s linear infinite;
+	animation: spin var(--animation-time) linear infinite;
 }
 
 .track {
@@ -44,9 +45,10 @@ main {
 	aspect-ratio: 1;
 	border-radius: 50%;
 
-	color: var(--navbar-text-color);
+	color: #fff;
+	font-weight: bold;
 
-	box-shadow: 10px 5px 5px burlywood;
+	border: 5px solid var(--border-color);
 
 	position: absolute;
 	top: 50%;
@@ -57,7 +59,7 @@ main {
 }
 
 .track span {
-	animation: spin 10s linear infinite reverse;
+	animation: spin var(--animation-time) linear infinite reverse;
 }
 
 .minor {
@@ -66,46 +68,75 @@ main {
 }
 
 .major {
-	--size: 8em;
+	--size: 7.6em;
 	--radius: 300px;
 }
 
 .middle {
 	--num: 0;
-	--size: 8em;
+	--size: 10em;
 	--radius: 0px;
+	--border-color: #030457;
+	--shadow-color: #03045e;
 
-	background: #00563b;
+	box-shadow: 0px 0px 10px 5px var(--shadow-color);
+
+	background: #03045e;
 }
 
 .web {
 	--num: 0;
+	--border-color: #424f34;
+	--shadow-color: #333d29;
 
-	background-color: #00563b;
+	box-shadow: 0px 0px 5px 10px var(--shadow-color);
+
+	background-color: #333d29;
+	color: #fff;
 }
 
 .ai {
 	--num: 1;
+	--border-color: #3e5066;
+	--shadow-color: #344355;
 
-	background-color: #00563b;
-}
+	box-shadow: 0px 0px 5px 10px var(--shadow-color);
 
-.cs {
-	--num: 3;
-
-	background-color: #00563b;
+	background-color: #344355;
+	color: #fff;
 }
 
 .mobile {
 	--num: 2;
+	--border-color: #4c3e8d;
+	--shadow-color: #43367a;
 
-	background-color: #00563b;
+	box-shadow: 0px 0px 5px 10px var(--shadow-color);
+
+	background-color: #43367a;
+	color: #fff;
+}
+
+.cs {
+	--num: 3;
+	--border-color: #2f2f2f;
+	--shadow-color: #1e1e1e;
+
+	box-shadow: 0px 0px 5px 10px var(--shadow-color);
+
+	background-color: #1e1e1e;
+	color: #fff;
 }
 
 .devops {
 	--num: 4;
+	--border-color: #1a233e;
+	--shadow-color: #111729;
 
-	background-color: #00563b;
+	box-shadow: 0px 0px 5px 10px var(--shadow-color);
+
+	background-color: #111729;
+	color: #fff;
 }
 
 .line {
