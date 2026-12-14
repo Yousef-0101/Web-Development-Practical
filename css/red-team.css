@@ -1,0 +1,319 @@
+:root {
+	--bg-color: #0e1015;
+	--navbar: rgb(52, 7, 7);
+	--navbar-text-color: #9aa1b2;
+	--border: #252a37;
+	--text: #eef0f6;
+	--text-dim: #9aa1b2;
+	--a: #e63946;  
+	--c: #231419; 
+}
+
+body {
+	background-color: var(--bg-color);
+	color: var(--text);
+	line-height: 1.55;
+}
+
+nav {
+	background-color: var(--navbar);
+	border-bottom: 1px solid var(--border);
+}
+
+.hero {
+	position: relative;
+	overflow: hidden;
+	min-height: 580px;
+}
+
+.hero-img {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: right center;
+	opacity: 0.4;   
+	pointer-events: none;
+}
+
+.hero-content {
+	position: relative;
+	z-index: 2;
+	max-width: 78em;
+	margin: 0 auto;
+	min-height: 580px;
+	display: flex;
+	align-items: center;
+	padding: 3.5em 5%;
+}
+
+.hero-copy {
+	max-width: 540px;
+}
+
+.hero-copy h1 {
+	font-size: clamp(2.3rem, 4.4vw, 3.8rem);
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.12;
+	color: #ffffff;
+	margin-bottom: 0.45em;
+}
+
+.hero-copy .lead {
+	font-size: 1.04rem;
+	line-height: 1.65;
+	color: #c4cad8;
+	margin-bottom: 1.8em;
+}
+
+.hero-btn {
+	display: inline-block;
+	padding: 0.8em 1.9em;
+	background-color: var(--navbar);
+	color: #ffffff;
+	text-decoration: none;
+	font-size: 0.95rem;
+	font-weight: 600;
+	border-radius: 6px;
+	transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.hero-btn:hover {
+	background-color: var(--a);
+	color: #0b0d12;
+	transform: translateY(-1px);
+}
+
+.roadmap {
+	max-width: 78em;
+	margin: 1.6em auto;
+	padding: 3.5em 1.25em 4.5em;
+	text-align: center;
+}
+
+.roadmap > h2 {
+	font-size: 2.2rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: #ffffff;
+	margin-bottom: 0.5em;
+}
+
+.basics {
+	--a: #2ec4b6;
+	--c: #132229;
+}
+
+.label {
+	font-size: 0.88rem;
+	font-weight: 600;
+	color: var(--a);
+	margin-bottom: 1.2em;
+}
+
+/* ---------- STEPS: attack chain (chevrons with a note card under each) ---------- */
+.road {
+	--flat: polygon(0 0, calc(100% - 1.2em) 0, 100% 50%, calc(100% - 1.2em) 100%, 0 100%);
+	--notch: polygon(0 0, calc(100% - 1.2em) 0, 100% 50%, calc(100% - 1.2em) 100%, 0 100%, 1.2em 50%);
+	list-style: none;
+	counter-reset: s;
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 0.9em 0.3em;
+	padding: 0 0 2.4em;   /* room for the line to the next stage */
+}
+
+.road li {
+	position: relative;
+	counter-increment: s;
+	text-align: left;
+}
+
+/* chevron header: number + step name */
+.road b {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	min-height: 5.2em;
+	padding: 0.5em 1.6em 0.5em 1.9em;
+	background-color: var(--a);
+	color: #0b0d12;
+	font-size: 0.92rem;
+	font-weight: 700;
+	line-height: 1.25;
+	clip-path: var(--notch);
+	transition: filter 0.15s ease;
+}
+
+.road li:first-child b {
+	clip-path: var(--flat);
+	padding-left: 0.9em;
+}
+
+.road li:not(:first-child) b {
+	margin-left: -0.9em;
+}
+
+.road li:hover b {
+	filter: brightness(1.12);
+}
+
+.road b::before {
+	content: counter(s);
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 1.8em;
+	height: 1.8em;
+	border-radius: 50%;
+	background-color: #0b0d12;
+	color: var(--a);
+	font-size: 0.85rem;
+}
+
+/* note card under the chevron */
+.road span {
+	display: block;
+	margin-top: 0.7em;
+	padding: 0.7em 0.8em;
+	min-height: 5.4em;
+	background-color: var(--c);
+	border: 1px solid var(--a);
+	border-radius: 8px;
+	font-size: 0.86rem;
+	color: #c4cad8;
+	line-height: 1.4;
+}
+
+/* line from the last step to the next stage (down, across to the center, down) */
+.road li:last-child::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	right: calc(50% - 2px);
+	width: calc(250% + 0.75em + 4px);
+	height: 2.4em;
+	background:
+		linear-gradient(var(--a), var(--a)) right top / 4px 50% no-repeat,
+		linear-gradient(var(--a), var(--a)) left center / 100% 4px no-repeat,
+		linear-gradient(var(--a), var(--a)) left bottom / 4px 50% no-repeat;
+}
+
+/* ---------- JOINT: line + dot that links the three steps ---------- */
+.joint {
+	--from: var(--a);
+	--to: var(--a);
+	position: relative;
+	height: 5em;
+}
+
+.joint.from-basics {
+	--from: #2ec4b6;
+}
+
+.joint::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 0;
+	bottom: 0;
+	width: 4px;
+	transform: translateX(-50%);
+	background: linear-gradient(var(--from), var(--to));
+}
+
+.dot {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 22px;
+	height: 22px;
+	transform: translate(-50%, -50%);
+	border-radius: 50%;
+	background-color: var(--bg-color);
+	border: 4px solid var(--to);
+	z-index: 1;
+}
+
+.pill {
+	position: relative;
+	z-index: 1;
+	margin: 0 auto 0.45em;
+	max-width: 24em;
+	padding: 0.55em 1em;
+	border-radius: 999px;
+	background-color: var(--a);
+	color: #0b0d12;
+	font-size: 1.2rem;
+	font-weight: 700;
+}
+
+.sub {
+	position: relative;
+	z-index: 1;
+	margin: 0 auto 1.6em;
+	max-width: 34em;
+	padding: 0.35em 0.6em;
+	color: var(--text-dim);
+	font-size: 0.9rem;
+}
+
+/* ---------- JOB PROFILE CARDS (the treasure) ---------- */
+.jobs {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1em;
+	margin-top: 1.4em;
+	text-align: left;
+}
+
+.job {
+	flex: 1 1 19em;
+	max-width: 24em;
+	padding: 1.1em 1.2em;
+	background-color: var(--bg-color);
+	border: 2px dashed var(--a);
+	border-radius: 12px;
+}
+
+.job h4 {
+	color: var(--a);
+	font-size: 1.05rem;
+	margin-bottom: 0.4em;
+}
+
+.job p {
+	font-size: 0.92rem;
+	color: #c4cad8;
+}
+
+.job .skills {
+	margin-top: 0.8em;
+	padding-top: 0.7em;
+	border-top: 1px solid var(--border);
+	font-size: 0.84rem;
+	color: var(--text-dim);
+}
+
+.job .skills b {
+	color: var(--text);
+}
+
+footer {
+	background-color: var(--navbar);
+	border-top: 1px solid var(--border);
+	color: var(--text-dim);
+	font-size: 0.9rem;
+	text-align: center;
+	padding: 1.4em;
+}
+
+footer a {
+	color: var(--text);
+	text-decoration: underline;
+}
+
