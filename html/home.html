@@ -26,11 +26,29 @@
 				<div class="line minor devops"></div>
 
 				<div class="track middle"><a>Software Engineering</a></div>
-				<div class="track major web"><a href="">&lt;Web/&gt;</a></div>
+				<div class="track major web parent">
+					<div class="subline frontend right"></div>
+					<div class="subline backend left"></div>
+					<a>&lt;Web/&gt;</a>
+					<div class="track sub frontend right">
+						<a href="./web/frontend.html">Front end</a>
+					</div>
+					<div class="track sub backend left">
+						<a href="./web/backend.html">Back end</a>
+					</div>
+				</div>
 				<div class="track minor ai"><a href="./ai.html">AI</a></div>
 				<div class="track minor mobile"><a href="./mobile.html">Mobile</a></div>
-				<div class="track major cs">
-					<a href="cyber.html">Cyber Security</a>
+				<div class="track major cs parent">
+					<div class="subline red-team right"></div>
+					<div class="subline blue-team left"></div>
+					<a>Cyber Security</a>
+					<div class="track sub red-team right">
+						<a href="./cybersecurity/red-team.html">Red Team</a>
+					</div>
+					<div class="track sub blue-team left">
+						<a href="./cybersecurity/blue-team.html">Blue Team</a>
+					</div>
 				</div>
 				<div class="track minor network">
 					<a href="./network.html">Networks</a>
@@ -39,4 +57,5 @@
 			</div>
 		</main>
 	</body>
+	<script src="../js/home.js"></script>
 </html>

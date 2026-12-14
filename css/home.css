@@ -92,12 +92,12 @@ h3 {
 
 .minor {
 	--size: 6em;
-	--radius: 350px;
+	--radius: 300px;
 }
 
 .major {
 	--size: 7.6em;
-	--radius: 300px;
+	--radius: 250px;
 }
 
 .middle {
@@ -127,14 +127,14 @@ h3 {
 	--color: #059669;
 }
 
-.devops {
+.network {
 	--num: 4;
-	--color: #ea580c;
+	--color: #eab308;
 }
 
-.network {
+.devops {
 	--num: 5;
-	--color: #eab308;
+	--color: #ea580c;
 }
 
 .line {
@@ -162,4 +162,86 @@ h3 {
 .roadmap:hover,
 .roadmap:hover * {
 	animation-play-state: paused;
+}
+
+.parent {
+	--base: var(--angle);
+}
+.parent > a {
+	cursor: pointer;
+}
+
+.right {
+	--spread: -30deg;
+}
+.left {
+	--spread: 30deg;
+}
+
+.sub,
+.subline {
+	--angle: calc(var(--base) + var(--spread));
+	--radius: 170px;
+
+	opacity: 0;
+	visibility: hidden;
+	transition: 0.4s;
+}
+
+.sub {
+	--size: 5em;
+	translate: -50% -50%;
+}
+
+.subline {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+
+	width: 0;
+	height: 2px;
+
+	background: linear-gradient(
+		to right,
+		transparent calc(var(--size) / 2 + 10px),
+		var(--c) 0
+	);
+
+	transform-origin: left center;
+	rotate: var(--angle);
+}
+
+.open > .sub,
+.open > .subline {
+	opacity: 1;
+	visibility: visible;
+}
+
+.open > .sub {
+	translate: calc(var(--radius) * cos(var(--angle)) - 50%)
+		calc(var(--radius) * sin(var(--angle)) - 50%);
+}
+
+.open > .subline {
+	width: var(--radius);
+}
+
+.frontend {
+	--color: #eab308;
+	--c: #eab308;
+}
+
+.backend {
+	--color: #059669;
+	--c: #059669;
+}
+
+.blue-team {
+	--color: #3b82f6;
+	--c: #3b82f6;
+}
+
+.red-team {
+	--color: #ef4444;
+	--c: #ef4444;
 }

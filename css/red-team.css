@@ -5,8 +5,8 @@
 	--border: #252a37;
 	--text: #eef0f6;
 	--text-dim: #9aa1b2;
-	--a: #e63946;  
-	--c: #231419; 
+	--a: #e63946;
+	--c: #231419;
 }
 
 body {
@@ -34,7 +34,7 @@ nav {
 	height: 100%;
 	object-fit: cover;
 	object-position: right center;
-	opacity: 0.4;   
+	opacity: 0.4;
 	pointer-events: none;
 }
 
@@ -78,7 +78,9 @@ nav {
 	font-size: 0.95rem;
 	font-weight: 600;
 	border-radius: 6px;
-	transition: background-color 0.2s ease, transform 0.15s ease;
+	transition:
+		background-color 0.2s ease,
+		transform 0.15s ease;
 }
 
 .hero-btn:hover {
@@ -114,16 +116,28 @@ nav {
 	margin-bottom: 1.2em;
 }
 
-/* ---------- STEPS: attack chain (chevrons with a note card under each) ---------- */
 .road {
-	--flat: polygon(0 0, calc(100% - 1.2em) 0, 100% 50%, calc(100% - 1.2em) 100%, 0 100%);
-	--notch: polygon(0 0, calc(100% - 1.2em) 0, 100% 50%, calc(100% - 1.2em) 100%, 0 100%, 1.2em 50%);
+	--flat: polygon(
+		0 0,
+		calc(100% - 1.2em) 0,
+		100% 50%,
+		calc(100% - 1.2em) 100%,
+		0 100%
+	);
+	--notch: polygon(
+		0 0,
+		calc(100% - 1.2em) 0,
+		100% 50%,
+		calc(100% - 1.2em) 100%,
+		0 100%,
+		1.2em 50%
+	);
 	list-style: none;
 	counter-reset: s;
 	display: grid;
 	grid-template-columns: repeat(6, minmax(0, 1fr));
 	gap: 0.9em 0.3em;
-	padding: 0 0 2.4em;   /* room for the line to the next stage */
+	padding: 0 0 2.4em; /* room for the line to the next stage */
 }
 
 .road li {
@@ -132,7 +146,6 @@ nav {
 	text-align: left;
 }
 
-/* chevron header: number + step name */
 .road b {
 	display: flex;
 	align-items: center;
@@ -174,7 +187,6 @@ nav {
 	font-size: 0.85rem;
 }
 
-/* note card under the chevron */
 .road span {
 	display: block;
 	margin-top: 0.7em;
@@ -188,7 +200,6 @@ nav {
 	line-height: 1.4;
 }
 
-/* line from the last step to the next stage (down, across to the center, down) */
 .road li:last-child::after {
 	content: "";
 	position: absolute;
@@ -202,7 +213,6 @@ nav {
 		linear-gradient(var(--a), var(--a)) left bottom / 4px 50% no-repeat;
 }
 
-/* ---------- JOINT: line + dot that links the three steps ---------- */
 .joint {
 	--from: var(--a);
 	--to: var(--a);
@@ -261,7 +271,6 @@ nav {
 	font-size: 0.9rem;
 }
 
-/* ---------- JOB PROFILE CARDS (the treasure) ---------- */
 .jobs {
 	display: flex;
 	flex-wrap: wrap;
@@ -316,4 +325,3 @@ footer a {
 	color: var(--text);
 	text-decoration: underline;
 }
-
