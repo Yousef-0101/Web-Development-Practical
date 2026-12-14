@@ -20,7 +20,18 @@ nav ul li {
 	padding: 0 1em;
 }
 
-a {
+nav a {
 	text-decoration: none;
 	color: #fff;
+}
+
+.page-title {
+	position: relative;
+	color: #ffffff8d;
+}
+
+.page-title::before {
+	content: ">";
+	position: absolute;
+	left: -1.2em;
 }
